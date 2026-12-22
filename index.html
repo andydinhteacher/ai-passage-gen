@@ -155,10 +155,10 @@
 
         // Danh sách các model hỗ trợ Free API Key từ Google AI Studio
         const AVAILABLE_MODELS = [
-            { id: 'gemini-2.5-flash', name: 'Gemini 2.5 Flash (Khuyên dùng - Ổn định)' },
-            { id: 'gemini-2.5-flash-lite', name: 'Gemini 2.5 Flash-Lite (Nhanh - Quota cao)' },
-            { id: 'gemini-3-flash-preview', name: 'Gemini 3 Flash Preview' },
-            { id: 'gemini-3.1-flash-lite-preview', name: 'Gemini 3.1 Flash-Lite Preview' }
+            { id: 'gemini-3.5-flash-lite', name: 'Gemini 3.5 Flash-Lite (Khuyên dùng - Nhanh)' },
+            { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash (Mới nhất)' },
+            { id: 'gemini-3.6-flash', name: 'Gemini 3.6 Flash' },
+            { id: 'gemini-2.5-flash-lite', name: 'Gemini 2.5 Flash-Lite (Đời cũ)' }
         ];
 
         // Model tra Google miễn phí cho Free API Key (các dòng Gemini 3 trở lên chỉ tra được với key trả phí)
@@ -434,7 +434,7 @@
                         const msg = data?.error?.message || `HTTP ${response.status}`;
                         throw new Error(msg);
                     }
-                    const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                    const text = (data.candidates?.[0]?.content?.parts || []).filter(part => !part.thought).map(part => part.text || '').join('');
                     if (!text) throw new Error('AI không trả về nội dung (có thể bị chặn bộ lọc an toàn).');
                     return text;
                 } catch (e) {
@@ -832,7 +832,7 @@
                                     <div>
                                         <h1 className={`text-xl sm:text-2xl font-black leading-tight ${theme.headingText}`}>AI Passage Generator</h1>
                                         <div className="flex items-center gap-2 mt-0.5">
-                                            <span className={`text-[10px] font-black px-2 py-0.5 rounded-md uppercase tracking-wider ${theme.accentBadge}`}>V3.8 EDU</span>
+                                            <span className={`text-[10px] font-black px-2 py-0.5 rounded-md uppercase tracking-wider ${theme.accentBadge}`}>V3.9 EDU</span>
                                             <span className={`text-xs font-bold ${theme.mutedText}`}>• Mr. Anh Đinh</span>
                                         </div>
                                     </div>
@@ -915,7 +915,7 @@
                                         <li>Truy cập <b><a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer" className="underline">aistudio.google.com/apikey</a></b></li>
                                         <li>Nhấn <b>Create API key</b> và sao chép mã.</li>
                                         <li>Dán mã vào ô ở trên, nhấn <b>Verify</b>.</li>
-                                        <li>Nếu báo hết lượt (Quota), hãy đổi sang <b>Gemini 2.5 Flash-Lite</b>.</li>
+                                        <li>Nếu báo hết lượt (Quota), hãy đổi sang <b>model khác</b> ở góc trên.</li>
                                     </ol>
                                 </div>
                             )}
